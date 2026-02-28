@@ -1,0 +1,60 @@
+@extends('layouts.dashboard')
+
+@section('content')
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">{{ __('Create New Post') }}</h1>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">{{ __('AI Content Generator') }}</h6>
+                </div>
+                <div class="card-body">
+                    @if (session('error'))
+                        <div class="alert alert-danger" role="alert">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('posts.store') }}" enctype="multipart/form-data" id="createPostForm">
+                        @csrf
+
+                        <div class="mb-4">
+                            <label for="prompt" class="form-label font-weight-bold text-gray-800">{{ __('Describe your post (Prompt)') }}</label>
+                            <textarea class="form-control form-control-lg" id="prompt" name="prompt" rows="4" required placeholder="{{ __('e.g. A futuristic city with flying cars at sunset') }}">{{ old('prompt') }}</textarea>
+                            <div class="form-text text-muted mt-2">
+                                <i class="fas fa-info-circle"></i> {{ __('AI will generate an image and visual caption based on this description.') }}
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg" id="generateBtn">
+                                <span id="btnText"><i class="fas fa-magic me-2"></i> {{ __('Generate with AI') }}</span>
+                                <span id="loadingSpinner" class="d-none">
+                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                    {{ __('Generating...') }}
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('createPostForm').addEventListener('submit', function() {
+        var btn = document.getElementById('generateBtn');
+        var btnText = document.getElementById('btnText');
+        var spinner = document.getElementById('loadingSpinner');
+
+        btn.disabled = true;
+        btnText.classList.add('d-none');
+        spinner.classList.remove('d-none');
+    });
+</script>
+@endsection
